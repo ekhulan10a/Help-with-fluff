@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uses of CO₂ — Fluff</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Advent+Pro:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    width:100vw; height:100vh;
+    overflow:hidden;
+    background:#d8d9c4;
+    font-family:'Advent Pro', sans-serif;
+    display:flex; flex-direction:column;
+  }
+
+  /* ── TOP BAR ── */
+  .uses-topbar {
+    flex-shrink:0;
+    display:flex; align-items:center; gap:20px;
+    padding:14px 28px 8px 20px;
+    background:#d8d9c4;
+    position:relative; z-index:200;
+  }
+
+  /* Hamburger */
+  .hb-topbar-wrap { position:relative; }
+  .hb-btn { display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;cursor:pointer;padding:0; }
+  .hb-btn .hb { display:flex;flex-direction:column;gap:5px; }
+  .hb-btn .hb span { display:block;width:30px;height:3.5px;background:#1a3a12;border-radius:2px;transition:background .2s; }
+  .hb-btn:hover .hb span { background:#2a6a20; }
+  .hb-btn .hb-lbl { font-family:'Nunito',sans-serif;font-size:11px;font-weight:900;letter-spacing:.18em;color:#1a3a12;margin-top:2px; }
+  .hb-overlay { display:none;position:fixed;inset:0;z-index:199; }
+  .hb-overlay.open { display:block; }
+  .hb-dropdown { display:none;position:absolute;top:100%;left:0;background:#f0f0e0;border:2.5px solid #1a3a12;border-radius:10px;min-width:260px;box-shadow:3px 6px 18px rgba(0,0,0,.18);z-index:500;overflow:hidden; }
+  .hb-dropdown.open { display:block; }
+  .hb-dropdown a { display:flex;align-items:center;gap:12px;padding:11px 18px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;color:#1a3a12;text-decoration:none;border-bottom:1px solid #d8d8c8;transition:background .15s; }
+  .hb-dropdown a:last-child { border-bottom:none; }
+  .hb-dropdown a:hover { background:#e0f0d0; }
+  .hb-dropdown a .ni { font-size:18px;flex-shrink:0; }
+  .hb-dropdown .top-link { background:#1a3a12 !important;color:#f5f0e0 !important;font-size:15px !important; }
+  .hb-dropdown .top-link:hover { background:#2a5a20 !important; }
+  .hb-dropdown .active-link { background:#e8f0d8; }
+
+  /* Title pill — same as negative page */
+  .uses-title-pill { display:flex; align-items:center; }
+  .uses-title-pill .icon-ring {
+    width:88px; height:88px; border-radius:50%;
+    border:4px solid #1a3a12; background:#f5f0e0;
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden; flex-shrink:0; position:relative; z-index:2;
+  }
+  .uses-title-pill .icon-ring img { width:70px; height:70px; object-fit:contain; }
+  .uses-title-pill .title-box {
+    background:#f0f0e0;
+    border:3px solid #1a3a12; border-left:none;
+    border-radius:0 16px 16px 0;
+    padding:10px 28px 10px 18px; margin-left:-6px;
+  }
+  .uses-title-pill .title-box h1 {
+    font-family:'Advent Pro', sans-serif;
+    font-size:clamp(22px, 2.8vw, 36px); font-weight:700;
+    color:#1a3a12; white-space:nowrap;
+  }
+
+  /* ── CONTENT: text scrolls, image fixed ── */
+  .uses-content {
+    flex:1; overflow:hidden;
+    padding:12px 28px 18px 20px;
+    display:grid;
+    grid-template-columns:1fr 420px;
+    gap:24px; min-height:0;
+  }
+
+  /* Text column — scrollable */
+  .uses-text-col { overflow-y:auto; padding-right:10px; }
+  .uses-text-col::-webkit-scrollbar { width:7px; }
+  .uses-text-col::-webkit-scrollbar-track { background:#c8c9b4; border-radius:4px; }
+  .uses-text-col::-webkit-scrollbar-thumb { background:#1a3a12; border-radius:4px; }
+
+  .uses-text {
+    font-family:'Advent Pro', sans-serif;
+    font-size:clamp(14px, 1.2vw, 17px);
+    font-weight:500; font-style:italic;
+    color:#1a1a0a; line-height:1.78;
+  }
+  .uses-text p { margin-bottom:12px; }
+
+  /* Image column — fixed */
+  .uses-img-col { overflow:hidden; display:flex; align-items:flex-start; }
+  .uses-img-col img {
+    width:100%; border-radius:10px;
+    object-fit:cover; display:block;
+    box-shadow:2px 4px 14px rgba(0,0,0,.18);
+    max-height:calc(100vh - 130px);
+  }
+</style>
+</head>
+<body>
+
+<div class="hb-overlay" id="navOverlay" onclick="closeNav()"></div>
+
+<!-- TOP BAR -->
+<div class="uses-topbar">
+
+  <!-- Hamburger -->
+  <div class="hb-topbar-wrap">
+    <button class="hb-btn" onclick="toggleNav()">
+      <div class="hb"><span></span><span></span><span></span></div>
+      <div class="hb-lbl">MENU</div>
+    </button>
+    <div class="hb-dropdown" id="navDropdown">
+      <a class="top-link" href="index.html#menu"><span class="ni">🌿</span> Menu руу буцах</a>
+      <a class="active-link" href="page-co2-uses.html"><span class="ni">🌱</span> Uses of CO₂</a>
+      <a href="page-co2-negative.html"><span class="ni">⚠️</span> Negative impact of CO₂</a>
+      <a href="page-green-tech.html"><span class="ni">⚡</span> Green technologies</a>
+      <a href="page-progress.html"><span class="ni">📈</span> Progress we made</a>
+      <a href="page-what-we-can.html"><span class="ni">🐞</span> What we can do &amp; reference</a>
+    </div>
+  </div>
+
+  <!-- Title pill -->
+  <div class="uses-title-pill">
+    <div class="icon-ring">
+      <img src="button2.png" alt="icon" />
+    </div>
+    <div class="title-box">
+      <h1>Uses of CO<sub style="font-size:0.65em">2</sub></h1>
+    </div>
+  </div>
+
+</div>
+
+<!-- CONTENT -->
+<div class="uses-content">
+
+  <!-- LEFT: scrollable text -->
+  <div class="uses-text-col">
+    <div class="uses-text">
+      <p>Carbon dioxide occurs naturally in Earth's atmosphere and is necessary for Earth's ecosystem, but human activity has increased the atmospheric concentration of CO2 by over 40% since preindustrial times and altering the natural carbon cycle. Humans release carbon faster than natural processes can absorb it, disrupting a historically balanced system.</p>
+      <p>Studies show humans generate 9.1 billion tonnes of CO2 by burning fossil fuels such as gas, petrol, oil, and coal. Fossil fuels are used in various ways for our lives such as electricity, heat, and transportation, while also feeding the processes that make a huge range of products, from steel to plastics. Our consumption of fossil fuels has dramatically risen over the years. But we need to understand that fossil fuels are a non-renewable resource because they take millions of years to form.</p>
+      <p>CO2 also plays a vital role in Earth's natural systems. Through photosynthesis, plants and trees absorb CO2 and convert it into oxygen, forming the foundation of life on Earth. The oceans also absorb large amounts of CO2, acting as a critical carbon sink that helps regulate the atmosphere.</p>
+      <p>In industry, CO2 has a wide range of applications. It is used in food and beverage production to carbonate drinks and preserve freshness. In agriculture, elevated CO2 concentrations in greenhouses can boost plant growth by up to 20–30%. CO2 is also used as a fire suppressant, a refrigerant in the form of dry ice, and in medical procedures such as laparoscopic surgery.</p>
+      <p>In the chemical industry, CO2 serves as a raw material for producing synthetic fuels, plastics, and other compounds. Emerging technologies are even exploring ways to capture CO2 from the atmosphere and convert it into useful materials, turning a major pollutant into a resource.</p>
+      <p>Despite its many uses, the balance between CO2 emissions and absorption has been severely disrupted. The natural carbon cycle — which once kept atmospheric CO2 levels stable — is overwhelmed by human-generated emissions. Restoring this balance requires both reducing emissions and finding sustainable ways to utilize and store CO2.</p>
+    </div>
+  </div>
+
+  <!-- RIGHT: fixed image -->
+  <div class="uses-img-col">
+    <img src="zurag3.png" alt="Industrial CO2 emissions" />
+  </div>
+
+</div>
+
+<script>
+  function toggleNav(){
+    document.getElementById('navDropdown').classList.toggle('open');
+    document.getElementById('navOverlay').classList.toggle('open');
+  }
+  function closeNav(){
+    document.getElementById('navDropdown').classList.remove('open');
+    document.getElementById('navOverlay').classList.remove('open');
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Negative Impact of CO₂ — Fluff</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Advent+Pro:wght@400;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: #d8d9c4;
+    font-family: 'Advent Pro', sans-serif;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── TOP BAR ── */
+  .neg-topbar {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 14px 28px 0 20px;
+    background: #d8d9c4;
+  }
+
+  /* Hamburger MENU button */
+  .neg-back {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    text-decoration: none;
+    color: #1a3a12;
+    flex-shrink: 0;
+  }
+  .neg-back .hb { display: flex; flex-direction: column; gap: 5px; }
+  .neg-back .hb span {
+    display: block; width: 30px; height: 3.5px;
+    background: #1a3a12; border-radius: 2px;
+  }
+  .neg-back .menu-lbl {
+    font-family: 'Nunito', sans-serif;
+    font-size: 11px; font-weight: 900;
+    letter-spacing: 0.18em;
+    color: #1a3a12;
+  }
+
+  /* Title pill — matches Design */
+  .neg-title-pill {
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+  .neg-title-pill .icon-ring {
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    border: 4px solid #1a3a12;
+    background: #f5f0e0;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 2;
+  }
+  .neg-title-pill .icon-ring img {
+    width: 72px; height: 72px;
+    object-fit: contain;
+  }
+  .neg-title-pill .title-box {
+    background: #f0f0e0;
+    border: 3px solid #1a3a12;
+    border-left: none;
+    border-radius: 0 16px 16px 0;
+    padding: 10px 28px 10px 20px;
+    margin-left: -6px;
+  }
+  .neg-title-pill .title-box h1 {
+    font-family: 'Advent Pro', sans-serif;
+    font-size: clamp(22px, 2.8vw, 38px);
+    font-weight: 700;
+    color: #1a3a12;
+    white-space: nowrap;
+  }
+
+  /* ── CONTENT AREA ── */
+  .neg-scroll {
+    flex: 1;
+    overflow: hidden;
+    padding: 12px 24px 16px 20px;
+    min-height: 0;
+  }
+  .neg-scroll::-webkit-scrollbar { width: 8px; }
+  .neg-scroll::-webkit-scrollbar-track { background: #c8c9b4; }
+  .neg-scroll::-webkit-scrollbar-thumb { background: #1a3a12; border-radius: 4px; }
+
+  /* ── TWO COLUMN LAYOUT ── */
+  .neg-layout {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 20px;
+    align-items: stretch;
+    height: 100%;
+    min-height: 0;
+  }
+
+  /* Text column - only this scrolls */
+  .neg-text-wrapper {
+    overflow-y: auto;
+    height: 100%;
+    padding-right: 8px;
+  }
+  .neg-text-wrapper::-webkit-scrollbar { width: 7px; }
+  .neg-text-wrapper::-webkit-scrollbar-track { background: #c8c9b4; border-radius: 4px; }
+  .neg-text-wrapper::-webkit-scrollbar-thumb { background: #1a3a12; border-radius: 4px; }
+  /* Text column */
+  .neg-text {
+    font-family: 'Advent Pro', sans-serif;
+    font-size: clamp(13px, 1.15vw, 16px);
+    font-weight: 500;
+    color: #1a1a0a;
+    line-height: 1.75;
+    font-style: italic;
+  }
+  .neg-text p {
+    margin-bottom: 10px;
+  }
+
+  /* Carousel column */
+  .neg-carousel-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow: hidden;
+  }
+  .carousel-track-wrap {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+    border-radius: 12px;
+    box-shadow: 2px 4px 14px rgba(0,0,0,0.2);
+    min-height: 0;
+  }
+  .carousel-track {
+    display: flex;
+    height: 100%;
+    transition: transform 0.45s cubic-bezier(0.4,0,0.2,1);
+  }
+  .carousel-track img {
+    flex-shrink: 0;
+    width: 100%; height: 100%;
+    object-fit: contain;
+    background: #1a1a0a;
+    border-radius: 12px;
+  }
+  .carousel-controls {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    flex-shrink: 0;
+  }
+  .car-btn {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: #1a3a12; border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: #f5f0e0; font-size: 18px; font-weight: 700;
+    transition: background .2s, transform .15s; flex-shrink: 0;
+  }
+  .car-btn:hover { background: #2a6a20; transform: scale(1.08); }
+  .car-btn:active { transform: scale(0.95); }
+  .car-dots { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: center; }
+  .car-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #8a9a7a; cursor: pointer;
+    transition: background .2s, transform .2s; flex-shrink: 0;
+  }
+  .car-dot.active { background: #1a3a12; transform: scale(1.3); }
+  .car-counter { font-family: 'Nunito',sans-serif; font-size: 12px; font-weight: 700; color: #1a3a12; min-width: 40px; text-align: center; }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="neg-topbar">
+  <a class="neg-back" href="index.html#menu">
+    <div class="hb"><span></span><span></span><span></span></div>
+    <div class="menu-lbl">MENU</div>
+  </a>
+
+  <div class="neg-title-pill">
+    <div class="icon-ring">
+      <img src="./muug.png" alt="icon" />
+    </div>
+    <div class="title-box">
+      <h1>Negative impact of CO<sub style="font-size:0.65em">2</sub></h1>
+    </div>
+  </div>
+</div>
+
+<!-- SCROLLABLE CONTENT -->
+<div class="neg-scroll">
+  <div class="neg-layout">
+
+    <!-- LEFT: TEXT -->
+    <div class="neg-text-wrapper">
+    <div class="neg-text">
+      <p>Excessive CO2 has caused a series of ecological disruptions. Melting ice caps, rising sea levels, and more frequent extreme weather events are some of the side effects of elevated atmospheric CO2 levels. These environmental changes can have far-reaching consequences for ecosystems, biodiversity, and human settlements.</p>
+      <p>CO2 is a greenhouse gas, meaning it traps heat in Earth's atmosphere. This leads to a rise in global temperature. The last 11 years have included all 11 of the warmest years observed in the instrumental record, with the last 3 years including all of the top 3 warmest. From records in Berkeley Earth's analysis, the global mean temperature in 2025 is estimated to have been 1.44 ± 0.09 °C (2.60 ± 0.17 °F) above the average temperature from 1850-1900, a period often used as a pre-industrial baseline for global temperature targets. The Rise in temperature and excessive CO2 causes ecological disruptions such as ocean acidification, melting glaciers, sea-level rise, increased extreme weather events, and mass biodiversity loss.</p>
+      <p>The ocean absorbs a portion of the excess carbon dioxide that is released from burning fossil fuels. This extra carbon dioxide is lowering the ocean's pH, through a process called ocean acidification. Ocean acidification interferes with the ability of marine organisms (including coral reefs, dungeness crab, and snails) to build their shells and skeletons. Global average sea level has risen 8–9 inches (21–24 centimeters) since 1880. The rising water level is mostly due to a combination of meltwater from glaciers and ice sheets and thermal expansion of seawater as it warms. In 2023, the global mean sea level was 101.4 millimeters (3.99 inches) above 1993 levels, making it the highest annual average in the satellite record (1993-2023). Ice loss from the Greenland Ice Sheet increased sevenfold from 34 billion tons per year between 1992 and 2001 to 247 billion tons per year between 2012 and 2016. Antarctic ice loss nearly quadrupled from 51 billion tons per year between 1992 and 2001 to 199 billion tons per year from 2012-2016.</p>
+      <p>Extreme weather events are intense, unexpected, or severe weather conditions such as droughts, floods, heat waves, and storms that cause significant damage to ecosystems, communities, infrastructure, and humans.</p>
+      <p>Extreme temperatures of 40+°C and even 50°C are becoming increasingly frequent worldwide.</p>
+      <p>Every degree of global warming is expected to cause a 7% increase in extreme daily rainfall.</p>
+      <p>In 2021, the Dixie fire in California burned a record-breaking 390,000 hectares.</p>
+      <p>Excess CO2 is a major driver of global climate change, resulting in severe disruption to ecosystems, biodiversity loss, and habitat destruction. As CO2 levels rise, they disrupt delicate ecological balances through ocean acidification, thermal stress, and forced migration of species.</p>
+      <p>Deforestation and fossil fuel combustion are the primary drivers of climate change, collectively destroying ecosystems and increasing greenhouse gas emissions. Deforestation, responsible for ~11% of emissions, releases stored carbon, while fossil fuels drive economic growth, both of which destroy carbon sinks. Together, these activities create intense climate, heat, and drought pressures.</p>
+      <p>Coral reef bleaching is a stress response where corals expel the symbiotic algae (zooxanthellae) living in their tissues, turning them white and creating a high mortality risk. Primarily caused by rising ocean temperatures due to climate change, this phenomenon is becoming more frequent and severe, with a major fourth global event starting in 2023.</p>
+      <p>Habitat shifting is the geographic relocation of a species' suitable living environment, primarily driven by climate change, human activities, and natural disasters. Species move to higher altitudes or cooler poles to find optimal temperatures, altering ecosystem structures, disrupting traditional migration timings, and sometimes leading to species extinction due to an inability to adapt to the rapid changes.</p>
+      <p>Forest fires caused by CO2 often result in irreversible ecosystem shifts, transforming forests from carbon sinks into massive carbon sources. In a study published Monday in the journal Natural Ecology and Evolution, researchers report that since 2003, the number of wildfires has increased. For example, Australia's fatal 2025/2026 bushfire season has been marked by extreme heat across the nation, and bushfires that burned for more than a month. Outdoor air pollution comes from burning fossil fuels for electricity and transport, wildfires, some industrial processes, waste management, demolition, and agriculture. Indoor air pollution is often from burning firewood or agricultural waste for cooking and heating. Air pollution is the cause of death for 7 or 8 million people every year. It is a significant risk factor for several diseases, including stroke, heart disease, chronic obstructive pulmonary disease (COPD), asthma, coronavirus, and lung cancer. This shows that excessive CO2 cannot only cause harm to the environment, but also to humans. Also, CO2 is not harmful to the human body, but high concentrations can cause a condition called hypercapnia, which is excessive carbon dioxide in the bloodstream. Symptoms include headache, dizziness, shortness of breath, increased heart rate, and confusion. In severe circumstance it can cause loss of consciousness, seizure, or even death.</p>
+    </div>
+    </div>
+
+    <!-- RIGHT: CAROUSEL -->
+    <div class="neg-carousel-col">
+      <div class="carousel-track-wrap" id="carouselWrap">
+        <div class="carousel-track" id="carouselTrack">
+          <img src="negative1.png" alt="Negative 1" />
+          <img src="negative2.jpg" alt="Negative 2" />
+          <img src="negative3.jpg" alt="Negative 3" />
+          <img src="negative4.jpg" alt="Negative 4" />
+          <img src="negative5.jpg" alt="Negative 5" />
+          <img src="negative6.jpg" alt="Negative 6" />
+          <img src="negative7.jpg" alt="Negative 7" />
+          <img src="negative8.jpg" alt="Negative 8" />
+        </div>
+      </div>
+      <div class="carousel-controls">
+        <button class="car-btn" onclick="carPrev()">&#8249;</button>
+        <div class="car-dots" id="carDots"></div>
+        <span class="car-counter" id="carCounter">1 / 8</span>
+        <button class="car-btn" onclick="carNext()">&#8250;</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<script>
+  const TOTAL = 8;
+  let cur = 0;
+  const track   = document.getElementById('carouselTrack');
+  const wrap    = document.getElementById('carouselWrap');
+  const counter = document.getElementById('carCounter');
+  const dotsEl  = document.getElementById('carDots');
+
+  for(let i = 0; i < TOTAL; i++){
+    const d = document.createElement('div');
+    d.className = 'car-dot' + (i === 0 ? ' active' : '');
+    d.onclick = () => goTo(i);
+    dotsEl.appendChild(d);
+  }
+  function updateCarousel(){
+    track.style.transform = `translateX(-${cur * 100}%)`;
+    counter.textContent = `${cur+1} / ${TOTAL}`;
+    dotsEl.querySelectorAll('.car-dot').forEach((d,i) => d.classList.toggle('active', i === cur));
+  }
+  function carNext(){ cur = (cur + 1) % TOTAL; updateCarousel(); }
+  function carPrev(){ cur = (cur - 1 + TOTAL) % TOTAL; updateCarousel(); }
+  function goTo(i){ cur = i; updateCarousel(); }
+  document.addEventListener('keydown', e => {
+    if(e.key === 'ArrowRight') carNext();
+    if(e.key === 'ArrowLeft')  carPrev();
+  });
+  let touchStartX = 0;
+  wrap.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, {passive:true});
+  wrap.addEventListener('touchend',   e => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if(Math.abs(dx) > 40){ dx < 0 ? carNext() : carPrev(); }
+  });
+  let autoPlay = setInterval(carNext, 4000);
+  wrap.addEventListener('mouseenter', () => clearInterval(autoPlay));
+  wrap.addEventListener('mouseleave', () => { autoPlay = setInterval(carNext, 4000); });
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Help with Fluff</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HOME -->
+<div id="screen-home" class="screen active">
+  <img src="home.png" alt="Home" />
+  <div id="click-target" onclick="onClickHere()"></div>
+</div>
+
+<!-- ERROR OVERLAY -->
+<div id="error-overlay"></div>
+
+<!-- FOG -->
+<div id="screen-fog" class="screen">
+  <img src="Fog.png" alt="Fog" />
+  <div id="fog-text">
+    Carbon dioxide (CO2) is a colorless, odorless, greenhouse gas that traps
+    heat from sunlight warming our planet. It is a natural byproduct of
+    respiration and combustion, but excessive carbon dioxide is one of the
+    reasons for global warming.
+  </div>
+</div>
+
+<!-- MENU -->
+<div id="screen-menu" class="screen">
+  <img src="Menu.png" alt="Menu" />
+  <div class="menu-btn" style="top:38.5%;left:32%;width:45%;height:9.5%" onclick="goTo('page-co2-uses.html')"></div>
+  <div class="menu-btn" style="top:49%;left:32%;width:45%;height:9.5%"   onclick="goTo('page-co2-negative.html')"></div>
+  <div class="menu-btn" style="top:59.5%;left:32%;width:45%;height:9.5%" onclick="goTo('page-green-tech.html')"></div>
+  <div class="menu-btn" style="top:70%;left:32%;width:45%;height:9.5%"   onclick="goTo('page-progress.html')"></div>
+  <div class="menu-btn" style="top:80.5%;left:32%;width:45%;height:9.5%" onclick="goTo('page-what-we-can.html')"></div>
+</div>
+
+<!-- FADE LAYER -->
+<div id="fade-layer"></div>
+
+<script src="main.js"></script>
+<script>
+  if (window.location.hash === '#menu') {
+    document.getElementById('screen-home').style.display = 'none';
+    const menu = document.getElementById('screen-menu');
+    menu.style.display = 'flex';
+    menu.style.opacity = '1';
+    menu.classList.add('active');
+    history.replaceState(null, '', window.location.pathname);
+  }
+</script>
+</body>
+</html>

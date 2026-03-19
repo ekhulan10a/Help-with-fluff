@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Progress We Made — Fluff</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Advent+Pro:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    width:100vw; height:100vh; overflow:hidden;
+    background:#d8d9c4;
+    font-family:'Advent Pro', sans-serif;
+    display:flex; flex-direction:column;
+  }
+
+  /* ── TOP BAR ── */
+  .pr-topbar {
+    flex-shrink:0;
+    display:flex; align-items:center; gap:20px;
+    padding:14px 28px 8px 20px;
+    background:#d8d9c4;
+    position:relative; z-index:200;
+  }
+
+  /* Hamburger */
+  .hb-wrap { position:relative; }
+  .hb-btn { display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;cursor:pointer;padding:0; }
+  .hb-btn .hb { display:flex;flex-direction:column;gap:5px; }
+  .hb-btn .hb span { display:block;width:30px;height:3.5px;background:#1a3a12;border-radius:2px;transition:background .2s; }
+  .hb-btn:hover .hb span { background:#2a6a20; }
+  .hb-btn .hb-lbl { font-family:'Nunito',sans-serif;font-size:11px;font-weight:900;letter-spacing:.18em;color:#1a3a12;margin-top:2px; }
+  .hb-overlay { display:none;position:fixed;inset:0;z-index:199; }
+  .hb-overlay.open { display:block; }
+  .hb-dropdown { display:none;position:absolute;top:100%;left:0;background:#f0f0e0;border:2.5px solid #1a3a12;border-radius:10px;min-width:260px;box-shadow:3px 6px 18px rgba(0,0,0,.18);z-index:500;overflow:hidden; }
+  .hb-dropdown.open { display:block; }
+  .hb-dropdown a { display:flex;align-items:center;gap:12px;padding:11px 18px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;color:#1a3a12;text-decoration:none;border-bottom:1px solid #d8d8c8;transition:background .15s; }
+  .hb-dropdown a:last-child { border-bottom:none; }
+  .hb-dropdown a:hover { background:#e0f0d0; }
+  .hb-dropdown a .ni { font-size:18px;flex-shrink:0; }
+  .hb-dropdown .top-link { background:#1a3a12 !important;color:#f5f0e0 !important;font-size:15px !important; }
+  .hb-dropdown .top-link:hover { background:#2a5a20 !important; }
+  .hb-dropdown .active-link { background:#e8f0d8; }
+
+  /* Title pill */
+  .pr-title-pill { display:flex; align-items:center; }
+  .pr-title-pill .icon-ring {
+    width:88px; height:88px; border-radius:50%;
+    border:4px solid #1a3a12; background:#f5f0e0;
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden; flex-shrink:0; position:relative; z-index:2;
+  }
+  .pr-title-pill .icon-ring img { width:70px; height:70px; object-fit:contain; }
+  .pr-title-pill .title-box {
+    background:#f0f0e0;
+    border:3px solid #1a3a12; border-left:none;
+    border-radius:0 16px 16px 0;
+    padding:10px 28px 10px 18px; margin-left:-6px;
+  }
+  .pr-title-pill .title-box h1 {
+    font-family:'Advent Pro', sans-serif;
+    font-size:clamp(22px, 2.8vw, 36px); font-weight:700;
+    color:#1a3a12; white-space:nowrap;
+  }
+
+  /* ── CONTENT ── */
+  .pr-content {
+    flex:1; overflow:hidden;
+    padding:12px 24px 16px 20px;
+    display:grid;
+    grid-template-columns:1fr 440px;
+    gap:22px; min-height:0;
+  }
+
+  /* LEFT: scrollable text */
+  .pr-text-col { overflow-y:auto; padding-right:10px; }
+  .pr-text-col::-webkit-scrollbar { width:7px; }
+  .pr-text-col::-webkit-scrollbar-track { background:#c8c9b4; border-radius:4px; }
+  .pr-text-col::-webkit-scrollbar-thumb { background:#1a3a12; border-radius:4px; }
+
+  .pr-text {
+    font-family:'Advent Pro', sans-serif;
+    font-size:clamp(13px, 1.15vw, 16px);
+    font-weight:500; font-style:italic;
+    color:#1a1a0a; line-height:1.78;
+  }
+  .pr-text p { margin-bottom:12px; }
+  .pr-text ul { margin:0 0 12px 20px; }
+  .pr-text ul li { margin-bottom:5px; }
+
+  /* References section */
+  .pr-text .ref-title {
+    font-size:clamp(14px, 1.2vw, 17px);
+    font-weight:700; font-style:normal;
+    color:#1a3a12; margin:18px 0 8px;
+    border-left:4px solid #1a3a12; padding-left:10px;
+  }
+  .pr-text .ref-list { list-style:none; margin:0 0 12px 0; }
+  .pr-text .ref-list li {
+    font-size:clamp(11px, 0.95vw, 13px);
+    font-style:normal; font-weight:400;
+    color:#3a3a2a; line-height:1.6; margin-bottom:7px;
+    padding-left:12px; border-left:2px solid #8a9a7a;
+  }
+
+  /* RIGHT: carousel */
+  .pr-carousel-col {
+    display:flex; flex-direction:column;
+    overflow:hidden; gap:10px;
+  }
+  .carousel-track-wrap {
+    flex:1; overflow:hidden; position:relative;
+    border-radius:12px;
+    box-shadow:2px 4px 14px rgba(0,0,0,.2);
+  }
+  .carousel-track {
+    display:flex; height:100%;
+    transition:transform 0.45s cubic-bezier(0.4,0,0.2,1);
+  }
+  .carousel-track img {
+    flex-shrink:0; width:100%; height:100%;
+    object-fit:contain; border-radius:12px; background:#1a1a0a;
+  }
+  .carousel-controls {
+    display:flex; align-items:center; justify-content:center; gap:12px;
+    flex-shrink:0;
+  }
+  .car-btn {
+    width:36px; height:36px; border-radius:50%;
+    background:#1a3a12; border:none; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    color:#f5f0e0; font-size:18px; font-weight:700;
+    transition:background .2s, transform .15s; flex-shrink:0;
+  }
+  .car-btn:hover { background:#2a6a20; transform:scale(1.08); }
+  .car-btn:active { transform:scale(0.95); }
+  .car-dots { display:flex; gap:6px; align-items:center; flex-wrap:wrap; justify-content:center; }
+  .car-dot {
+    width:8px; height:8px; border-radius:50%;
+    background:#8a9a7a; cursor:pointer;
+    transition:background .2s, transform .2s; flex-shrink:0;
+  }
+  .car-dot.active { background:#1a3a12; transform:scale(1.3); }
+  .car-counter { font-family:'Nunito',sans-serif; font-size:12px; font-weight:700; color:#1a3a12; min-width:40px; text-align:center; }
+</style>
+</head>
+<body>
+
+<div class="hb-overlay" id="navOverlay" onclick="closeNav()"></div>
+
+<!-- TOP BAR -->
+<div class="pr-topbar">
+  <div class="hb-wrap">
+    <button class="hb-btn" onclick="toggleNav()">
+      <div class="hb"><span></span><span></span><span></span></div>
+      <div class="hb-lbl">MENU</div>
+    </button>
+    <div class="hb-dropdown" id="navDropdown">
+      <a class="top-link" href="index.html#menu"><span class="ni">🌿</span> Menu руу буцах</a>
+      <a href="page-co2-uses.html"><span class="ni">🌱</span> Uses of CO₂</a>
+      <a href="page-co2-negative.html"><span class="ni">⚠️</span> Negative impact of CO₂</a>
+      <a href="page-green-tech.html"><span class="ni">⚡</span> Green technologies</a>
+      <a class="active-link" href="page-progress.html"><span class="ni">📈</span> Progress we made</a>
+      <a href="page-what-we-can.html"><span class="ni">🐞</span> What we can do &amp; reference</a>
+    </div>
+  </div>
+
+  <div class="pr-title-pill">
+    <div class="icon-ring">
+      <img src="button4.png" alt="icon" />
+    </div>
+    <div class="title-box">
+      <h1>Progress we made</h1>
+    </div>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="pr-content">
+
+  <!-- LEFT: scrollable text -->
+  <div class="pr-text-col">
+    <div class="pr-text">
+      <p>Significant progress in reducing carbon emissions is driven by a rapid shift to renewable energy, which now powers over 30% of global electricity. Over 4,000 gigawatts of renewables have been installed since 2000, with $2 trillion invested in clean energy in 2024 — twice the investment in fossil fuels. Key achievements include China's massive solar/wind expansion, EU emission cuts, and 107 countries adopting net-zero pledges.</p>
+      <p>In 2024, the EU made further progress in cutting net greenhouse gas emissions, with a 2.5% reduction compared to the previous year. This puts the EU on track to achieve its 2030 emission reduction target of a 55% decrease compared to 1990 levels, provided existing and planned policy measures are fully implemented by the EU and Member States with strong investment flows.</p>
+      <p>Global growth in wind and solar pushed renewables to make up more than 30% of the global electricity mix in 2023. Globally, over 4000 GW of renewable energy capacity has been built since the year 2000. In Uruguay and neighbouring Brazil, around 90% of electricity is renewable energy. South Australia may hit a clean grid in 2027. In 2024, China added over 350 GW of wind and solar to its grid. 2023 was likely the peak of fossil generation. In the years ahead, solar and wind additions are forecast to be sufficient to reduce power emissions even under scenarios of high electricity demand growth. In Norway, 60% of households are heated by a heat pump, and 9 out of 10 new vehicles are electric. In China, most cars now sold are electric or hybrid. The world has made progress in reducing emissions from electricity, heating, and transport.</p>
+      <p>At the start of the century, scientists predicted global temperature would rise by 4 degrees by 2100. But now, after reducing emissions, it is most likely 2.2 to 3.4 degrees of warming. It's still not enough — but from progress and research, we shouldn't lose hope and go forward to stop climate change.</p>
+      <p>36 companies are responsible for 50% of global carbon emissions. We can't change climate change alone; we need to work together. We need systemic change. But it doesn't mean you can't do anything or start ignoring eco-friendly choices. What you can do:</p>
+      <ul>
+        <li><strong>Vote and Advocate:</strong> Support politicians and policies that prioritize climate action.</li>
+        <li><strong>Ethical Investing:</strong> Switch to banks that do not invest in fossil fuels.</li>
+        <li><strong>Home Upgrades:</strong> Insulate homes, install energy-efficient appliances, and consider heat pumps.</li>
+        <li><strong>Reduce Energy Consumption:</strong> Use LED lights, wash clothes in cold water, and reduce HVAC usage.</li>
+        <li><strong>Sustainable Transportation:</strong> Walk, bike, take public transit, or switch to electric vehicles.</li>
+        <li><strong>Switch to Renewable Energy:</strong> Install solar panels or choose a green energy provider.</li>
+        <li><strong>Hold accountable</strong> for implementing changes.</li>
+        <li><strong>Dietary Changes:</strong> Reduce meat and dairy consumption; adopt a more plant-based diet to lower emissions.</li>
+        <li><strong>Fly less.</strong></li>
+        <li><strong>Stop using AI.</strong></li>
+        <li><strong>Reduce, Reuse, Recycle:</strong> Consume less, avoid fast fashion, and repair items to minimize waste.</li>
+        <li><strong>Raise Awareness:</strong> Use social media to share climate solutions and support communities.</li>
+        <li><strong>Stop using plastic.</strong></li>
+      </ul>
+      <p>Not because you feel guilty if you don't, or if you believe you can change it alone. It's because you can do a tiny part of systemic change — and it counts.</p>
+
+      <p class="ref-title">📚 References</p>
+      <ul class="ref-list">
+        <li>Kolich, H. (2012). What human activities increase carbon dioxide in the atmosphere? HowStuffWorks. https://science.howstuffworks.com/environmental/green-science/human-activities-increase-carbon-dioxide.htm</li>
+        <li>Kalina Velev. (2025). Carbon Dioxide – Earth Indicator. NASA Science. https://science.nasa.gov/earth/explore/earth-indicators/carbon-dioxide/</li>
+        <li>Nunez, C. (2019). Fossil fuels, Explained. National Geographic. https://www.nationalgeographic.com/environment/article/fossil-fuels</li>
+        <li>Gates Notes (2025). Three tough truths about climate. https://www.gatesnotes.com/home/home-page-topic/reader/three-tough-truths-about-climate</li>
+        <li>What are the side effects of Carbon Dioxide? (2024). Patsnap.com. https://synapse.patsnap.com/article/what-are-the-side-effects-of-carbon-dioxide</li>
+        <li>Zahra Eshaghi Gorji et al. (2025). Direct Air Capture: Recyclability and Exceptional CO₂ Uptake Using a Superbase. Environmental Science & Technology, 59(49). https://doi.org/10.1021/acs.est.5c13908</li>
+        <li>Wikipedia. (2019). Carbon capture and storage. https://en.wikipedia.org/wiki/Carbon_capture_and_storage</li>
+        <li>Wikipedia. (2019). Fossil fuel. https://en.wikipedia.org/wiki/Fossil_fuel</li>
+        <li>EPA. (2017). Greenhouse Gases. US EPA. https://www.epa.gov/report-environment/greenhouse-gases</li>
+        <li>CSIRO. (2024). What Are the Sources of Carbon Dioxide in the atmosphere? https://www.csiro.au/en/research/environmental-impacts/climate-change/Climate-change-QA/Sources-of-CO2</li>
+        <li>NOAA. (2019). Carbon Cycle. National Oceanic and Atmospheric Administration.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- RIGHT: carousel -->
+  <div class="pr-carousel-col">
+    <div class="carousel-track-wrap" id="carouselWrap">
+      <div class="carousel-track" id="carouselTrack">
+        <img src="progress1.jpg" alt="Progress 1" />
+        <img src="progress2.jpg" alt="Progress 2" />
+        <img src="progress3.jpg" alt="Progress 3" />
+        <img src="progress4.jpg" alt="Progress 4" />
+        <img src="progress5.jpg" alt="Progress 5" />
+        <img src="progress6.jpg" alt="Progress 6" />
+      </div>
+    </div>
+
+    <div class="carousel-controls">
+      <button class="car-btn" onclick="carPrev()">&#8249;</button>
+      <div class="car-dots" id="carDots"></div>
+      <span class="car-counter" id="carCounter">1 / 6</span>
+      <button class="car-btn" onclick="carNext()">&#8250;</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function toggleNav(){
+    document.getElementById('navDropdown').classList.toggle('open');
+    document.getElementById('navOverlay').classList.toggle('open');
+  }
+  function closeNav(){
+    document.getElementById('navDropdown').classList.remove('open');
+    document.getElementById('navOverlay').classList.remove('open');
+  }
+
+  /* ── Carousel ── */
+  const TOTAL = 6;
+  let cur = 0;
+
+  const track   = document.getElementById('carouselTrack');
+  const wrap    = document.getElementById('carouselWrap');
+  const counter = document.getElementById('carCounter');
+  const dotsEl  = document.getElementById('carDots');
+
+  for(let i = 0; i < TOTAL; i++){
+    const d = document.createElement('div');
+    d.className = 'car-dot' + (i === 0 ? ' active' : '');
+    d.onclick = () => goTo(i);
+    dotsEl.appendChild(d);
+  }
+
+  function updateCarousel(){
+    track.style.transform = `translateX(-${cur * 100}%)`;
+    counter.textContent = `${cur+1} / ${TOTAL}`;
+    dotsEl.querySelectorAll('.car-dot').forEach((d,i) => d.classList.toggle('active', i === cur));
+  }
+  function carNext(){ cur = (cur + 1) % TOTAL; updateCarousel(); }
+  function carPrev(){ cur = (cur - 1 + TOTAL) % TOTAL; updateCarousel(); }
+  function goTo(i){ cur = i; updateCarousel(); }
+
+  document.addEventListener('keydown', e => {
+    if(e.key === 'ArrowRight') carNext();
+    if(e.key === 'ArrowLeft')  carPrev();
+  });
+
+  let touchStartX = 0;
+  wrap.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, {passive:true});
+  wrap.addEventListener('touchend',   e => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if(Math.abs(dx) > 40){ dx < 0 ? carNext() : carPrev(); }
+  });
+
+  let autoPlay = setInterval(carNext, 4000);
+  wrap.addEventListener('mouseenter', () => clearInterval(autoPlay));
+  wrap.addEventListener('mouseleave', () => { autoPlay = setInterval(carNext, 4000); });
+</script>
+
+</body>
+</html>

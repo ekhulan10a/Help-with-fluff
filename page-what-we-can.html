@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What We Can Do & Reference — Fluff</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Advent+Pro:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    width:100vw; height:100vh; overflow:hidden;
+    background:#d8d9c4;
+    font-family:'Advent Pro', sans-serif;
+    display:flex; flex-direction:column;
+  }
+
+  /* ── TOP BAR ── */
+  .wc-topbar {
+    flex-shrink:0;
+    display:flex; align-items:center; gap:20px;
+    padding:14px 28px 8px 20px;
+    background:#d8d9c4;
+    position:relative; z-index:200;
+  }
+
+  /* Hamburger */
+  .hb-wrap { position:relative; }
+  .hb-btn { display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;cursor:pointer;padding:0; }
+  .hb-btn .hb { display:flex;flex-direction:column;gap:5px; }
+  .hb-btn .hb span { display:block;width:30px;height:3.5px;background:#1a3a12;border-radius:2px;transition:background .2s; }
+  .hb-btn:hover .hb span { background:#2a6a20; }
+  .hb-btn .hb-lbl { font-family:'Nunito',sans-serif;font-size:11px;font-weight:900;letter-spacing:.18em;color:#1a3a12;margin-top:2px; }
+  .hb-overlay { display:none;position:fixed;inset:0;z-index:199; }
+  .hb-overlay.open { display:block; }
+  .hb-dropdown { display:none;position:absolute;top:100%;left:0;background:#f0f0e0;border:2.5px solid #1a3a12;border-radius:10px;min-width:260px;box-shadow:3px 6px 18px rgba(0,0,0,.18);z-index:500;overflow:hidden; }
+  .hb-dropdown.open { display:block; }
+  .hb-dropdown a { display:flex;align-items:center;gap:12px;padding:11px 18px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;color:#1a3a12;text-decoration:none;border-bottom:1px solid #d8d8c8;transition:background .15s; }
+  .hb-dropdown a:last-child { border-bottom:none; }
+  .hb-dropdown a:hover { background:#e0f0d0; }
+  .hb-dropdown a .ni { font-size:18px;flex-shrink:0; }
+  .hb-dropdown .top-link { background:#1a3a12 !important;color:#f5f0e0 !important;font-size:15px !important; }
+  .hb-dropdown .top-link:hover { background:#2a5a20 !important; }
+  .hb-dropdown .active-link { background:#e8f0d8; }
+
+  /* Title pill */
+  .wc-title-pill { display:flex; align-items:center; }
+  .wc-title-pill .icon-ring {
+    width:88px; height:88px; border-radius:50%;
+    border:4px solid #1a3a12; background:#f5f0e0;
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden; flex-shrink:0; position:relative; z-index:2;
+  }
+  .wc-title-pill .icon-ring img { width:70px; height:70px; object-fit:contain; }
+  .wc-title-pill .title-box {
+    background:#f0f0e0;
+    border:3px solid #1a3a12; border-left:none;
+    border-radius:0 16px 16px 0;
+    padding:10px 28px 10px 18px; margin-left:-6px;
+  }
+  .wc-title-pill .title-box h1 {
+    font-family:'Advent Pro', sans-serif;
+    font-size:clamp(20px, 2.5vw, 34px); font-weight:700;
+    color:#1a3a12; white-space:nowrap;
+  }
+
+  /* ── CONTENT ── */
+  .wc-content {
+    flex:1; overflow:hidden;
+    padding:12px 24px 16px 20px;
+    display:grid;
+    grid-template-columns:1fr 400px;
+    gap:22px; min-height:0;
+  }
+
+  /* LEFT: scrollable text only */
+  .wc-text-col { overflow-y:auto; padding-right:10px; }
+  .wc-text-col::-webkit-scrollbar { width:7px; }
+  .wc-text-col::-webkit-scrollbar-track { background:#c8c9b4; border-radius:4px; }
+  .wc-text-col::-webkit-scrollbar-thumb { background:#1a3a12; border-radius:4px; }
+
+  .wc-text {
+    font-family:'Advent Pro', sans-serif;
+    font-size:clamp(13px, 1.15vw, 16px);
+    font-weight:500; font-style:italic;
+    color:#1a1a0a; line-height:1.78;
+  }
+  .wc-text p { margin-bottom:11px; }
+  .wc-text ul { margin:0 0 12px 22px; }
+  .wc-text ul li { margin-bottom:5px; }
+
+  /* References */
+  .ref-title {
+    font-size:clamp(14px,1.2vw,17px);
+    font-weight:700; font-style:normal;
+    color:#1a3a12; margin:18px 0 8px;
+    border-left:4px solid #1a3a12; padding-left:10px;
+  }
+  .ref-list { list-style:none; margin:0 0 12px 0; }
+  .ref-list li {
+    font-size:clamp(10px,0.9vw,12px);
+    font-style:normal; font-weight:400;
+    color:#3a3a2a; line-height:1.55; margin-bottom:6px;
+    padding-left:10px; border-left:2px solid #8a9a7a;
+  }
+
+  /* RIGHT: two stacked images (no carousel) */
+  .wc-images-col {
+    display:flex; flex-direction:column;
+    gap:14px; overflow:hidden;
+  }
+  .wc-images-col img {
+    width:100%; flex:1;
+    border-radius:12px;
+    object-fit:contain;
+    background:#1a1a0a;
+    display:block;
+    box-shadow:2px 4px 14px rgba(0,0,0,.18);
+    min-height:0;
+  }
+</style>
+</head>
+<body>
+
+<div class="hb-overlay" id="navOverlay" onclick="closeNav()"></div>
+
+<!-- TOP BAR -->
+<div class="wc-topbar">
+  <div class="hb-wrap">
+    <button class="hb-btn" onclick="toggleNav()">
+      <div class="hb"><span></span><span></span><span></span></div>
+      <div class="hb-lbl">MENU</div>
+    </button>
+    <div class="hb-dropdown" id="navDropdown">
+      <a class="top-link" href="index.html#menu"><span class="ni">🌿</span> Menu руу буцах</a>
+      <a href="page-co2-uses.html"><span class="ni">🌱</span> Uses of CO₂</a>
+      <a href="page-co2-negative.html"><span class="ni">⚠️</span> Negative impact of CO₂</a>
+      <a href="page-green-tech.html"><span class="ni">⚡</span> Green technologies</a>
+      <a href="page-progress.html"><span class="ni">📈</span> Progress we made</a>
+      <a class="active-link" href="page-what-we-can.html"><span class="ni">🐞</span> What we can do &amp; reference</a>
+    </div>
+  </div>
+
+  <div class="wc-title-pill">
+    <div class="icon-ring">
+      <img src="button5.png" alt="icon" />
+    </div>
+    <div class="title-box">
+      <h1>What we can do &amp; reference</h1>
+    </div>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="wc-content">
+
+  <!-- LEFT: scrollable text -->
+  <div class="wc-text-col">
+    <div class="wc-text">
+      <p>36 companies are responsible for 50% of global carbon emissions. Did you know that? We can't change climate change alone; we need to work together. We need systemic change. But it doesn't mean you can't do anything or start ignoring eco-friendly choices. What you can do:</p>
+
+      <ul>
+        <li><strong>Vote and Advocate:</strong> Support politicians and policies that prioritize climate action.</li>
+        <li><strong>Ethical Investing:</strong> Switch to banks that do not invest in fossil fuels.</li>
+        <li><strong>Home Upgrades:</strong> Insulate homes, install energy-efficient appliances, and consider heat pumps.</li>
+        <li><strong>Reduce Energy Consumption:</strong> Use LED lights, wash clothes in cold water, and reduce HVAC usage.</li>
+        <li><strong>Sustainable Transportation:</strong> Walk, bike, take public transit, or switch to electric vehicles.</li>
+        <li><strong>Switch to Renewable Energy:</strong> Install solar panels or choose a green energy provider.</li>
+        <li><strong>Hold accountable</strong> for implementing changes.</li>
+        <li><strong>Dietary Changes:</strong> Reduce meat and dairy consumption; adopt a more plant-based diet to lower emissions.</li>
+        <li><strong>Fly less.</strong></li>
+        <li><strong>Stop using AI.</strong></li>
+        <li><strong>Reduce, Reuse, Recycle:</strong> Consume less, avoid fast fashion, and repair items to minimize waste.</li>
+        <li><strong>Raise Awareness:</strong> Use social media to share climate solutions and support communities.</li>
+        <li><strong>Stop using plastic.</strong></li>
+      </ul>
+
+      <p>Not because you feel guilty if you don't, or if you believe you can change it alone. It's because you can do a tiny part of systemic change — and it counts.</p>
+
+      <p class="ref-title">📚 References</p>
+      <ul class="ref-list">
+        <li>Kolich, H. (2012). What human activities increase carbon dioxide in the atmosphere? HowStuffWorks. https://science.howstuffworks.com/environmental/green-science/human-activities-increase-carbon-dioxide.htm</li>
+        <li>Kalina Velev. (2025). Carbon Dioxide – Earth Indicator. NASA Science. https://science.nasa.gov/earth/explore/earth-indicators/carbon-dioxide/</li>
+        <li>Nunez, C. (2019). Fossil fuels, Explained. National Geographic. https://www.nationalgeographic.com/environment/article/fossil-fuels</li>
+        <li>Gates Notes (2025). Three tough truths about climate. https://www.gatesnotes.com/home/home-page-topic/reader/three-tough-truths-about-climate</li>
+        <li>What are the side effects of Carbon Dioxide? (2024). Patsnap.com. https://synapse.patsnap.com/article/what-are-the-side-effects-of-carbon-dioxide</li>
+        <li>Zahra Eshaghi Gorji et al. (2025). Direct Air Capture: Recyclability and Exceptional CO₂ Uptake Using a Superbase. Environmental Science &amp; Technology, 59(49), 26506–26513. https://doi.org/10.1021/acs.est.5c13908</li>
+        <li>Wikipedia. (2019). Carbon capture and storage. https://en.wikipedia.org/wiki/Carbon_capture_and_storage</li>
+        <li>Wikipedia. (2019). Fossil fuel. https://en.wikipedia.org/wiki/Fossil_fuel</li>
+        <li>EPA. (2017). Greenhouse Gases. US EPA. https://www.epa.gov/report-environment/greenhouse-gases</li>
+        <li>CSIRO. (2024). What Are the Sources of Carbon Dioxide in the atmosphere? https://www.csiro.au/en/research/environmental-impacts/climate-change/Climate-change-QA/Sources-of-CO2</li>
+        <li>National Oceanic and Atmospheric Administration. (2019). Carbon Cycle.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- RIGHT: two stacked images -->
+  <div class="wc-images-col">
+    <img src="What1.jpg" alt="What we can do 1" />
+    <img src="What2.jpg" alt="What we can do 2" />
+  </div>
+
+</div>
+
+<script>
+  function toggleNav(){
+    document.getElementById('navDropdown').classList.toggle('open');
+    document.getElementById('navOverlay').classList.toggle('open');
+  }
+  function closeNav(){
+    document.getElementById('navDropdown').classList.remove('open');
+    document.getElementById('navOverlay').classList.remove('open');
+  }
+</script>
+
+</body>
+</html>
